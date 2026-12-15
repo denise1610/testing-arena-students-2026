@@ -43,6 +43,12 @@ def test_parse_measurement_temperatur():
 def test_parse_measurement_line():
     assert parse_measurement("Köln;14:21;21")
 
+def test_parse_measurement_leerzeichen():
+    with pytest.raises(ValueError):
+        assert parse_measurement(" Köln  ;     ;14:21 ; 21.7 ")
+
+
+
 def test_filter_by_temperature_regular_values():
     measurements = [
         ("Köln", 600, 10.0),
@@ -118,6 +124,7 @@ def test_hottest_measurement_doppelt_hitze():
     ]
 
     assert hottest_measurement(measurements)
+
 
 def test_hottest_measurement_doppelt_hitze():
     measurements = [
