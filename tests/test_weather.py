@@ -12,7 +12,10 @@ from weather import (
     parse_time,
 )
 
-#@pytest.mark.parametrize
+def test_parse_time_check():
+    with pytest.raises(ValueError):
+        assert parse_time("65:43")== 678
+
 def test_parse_time_regular_time():
     assert parse_time("14:21") == 861
 
@@ -60,6 +63,22 @@ def test_average_temperature_regular_values():
     ]
 
     assert average_temperature(measurements, "Köln") == 15.0
+
+
+def test_average_temperature_regular_values():
+    measurements = [
+        ("Köln"),
+        ("köln"),
+    ]
+    with pytest.raises(ValueError):
+        assert average_temperature(measurements, "Köln")
+
+def test_average_temperature_city_check():
+    measurements = [
+        (600, "Köln", 10.0),
+        ("Köln", 720, 20.0),
+    ]
+    assert average_temperature(measurements, "Köln")
 
 
 def test_hottest_measurement_with_unique_maximum():
