@@ -14,6 +14,10 @@ from weather import (
 
 def test_parse_time_check():
     with pytest.raises(ValueError):
+        assert parse_time("22:22")== 24
+
+def test_parse_time_check():
+    with pytest.raises(ValueError):
         assert parse_time("65:43")== 678
 
 def test_parse_time_regular_time():
@@ -36,6 +40,9 @@ def test_parse_measurement_temperatur():
     with pytest.raises(ValueError):
         assert parse_measurement("Köln,14:21;6,5")
 
+def test_parse_measurement_line():
+    assert parse_measurement("Köln;14:21;21")
+
 def test_filter_by_temperature_regular_values():
     measurements = [
         ("Köln", 600, 10.0),
@@ -56,6 +63,16 @@ def test_filter_by_temperature_großupper():
         ]
     with pytest.raises(ValueError):
         assert filter_by_temperature(measurements,118.5,25.0)
+
+def test_filter_by_temperature_großupper():
+    measurements = [
+            ("Köln", 600, 10.0),
+            ("Düsseldorf", 720, 18.5),
+            ("Bonn", 900, 25.0),
+        ]
+    with pytest.raises(ValueError):
+        assert filter_by_temperature(measurements,118.5, 20.0)
+
 
 def test_average_temperature_regular_values():
     measurements = [
