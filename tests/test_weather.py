@@ -47,6 +47,7 @@ def test_filter_by_temperature_regular_values():
         ("Düsseldorf", 720, 18.5)
     ]
 
+
 def test_filter_by_temperature_großupper():
     measurements = [
             ("Köln", 600, 10.0),
@@ -78,7 +79,8 @@ def test_average_temperature_city_check():
         (600, "Köln", 10.0),
         ("Köln", 720, 20.0),
     ]
-    assert average_temperature(measurements, "Köln")
+    with pytest.raises(ValueError):
+        assert average_temperature(measurements, "öln")
 
 
 def test_hottest_measurement_with_unique_maximum():
@@ -89,3 +91,20 @@ def test_hottest_measurement_with_unique_maximum():
     ]
 
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
+
+
+def test_hottest_measurement_doppelt_hitze():
+    measurements = [
+        ("Köln", 720, 10.0),
+        ("Düsseldorf",720, 10.0),
+        ("Bonn", 720, 10.0),
+    ]
+
+    assert hottest_measurement(measurements)
+
+def test_hottest_measurement_doppelt_hitze():
+    measurements = [
+
+    ]
+    with pytest.raises(ValueError):
+        assert hottest_measurement(measurements)
